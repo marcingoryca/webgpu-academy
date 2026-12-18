@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEN — akademia WebGPU</title>
+  <meta name="description" content="Naucz się WebGPU od podstaw do zaawansowanego renderu: adapter, device, bufory, WGSL, tekstury, pipeline'y, compute, światło, wydajność i architektura renderera. Lekcje i kompendium API po polsku i angielsku.">
+  <meta name="theme-color" content="#f7f8fd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f8fd'/%3E%3Cpath d='M32 10 54 24v16L32 54 10 40V24Z' fill='%230891b2' stroke='%23141a2e' stroke-width='2'/%3E%3Cpath d='M32 10v44M10 24l22 14 22-14M10 40l22-14 22 14' stroke='%237c3aed' stroke-width='2' opacity='.75' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark logo-mark--lumen" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>LUMEN<small data-pl="akademia WebGPU" data-en="WebGPU academy">akademia WebGPU</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki" data-pl="Ścieżki" data-en="Paths">Ścieżki</a>
+        <a href="#program" data-pl="Program" data-en="Program">Program</a>
+        <a href="#api" data-pl="API" data-en="API">API</a>
+        <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+        <a href="#faq" data-pl="FAQ" data-en="FAQ">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+          <button type="button" data-action="set-lang" data-lang="en">EN</button>
+        </div>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">
+          <span data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</span>
+          <span data-icon="arrowRight"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <header class="hero hero--lumen">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span data-pl="Akademia WebGPU · PL / EN" data-en="WebGPU academy · PL / EN">Akademia WebGPU · PL / EN</span>
+        </div>
+        <h1 class="i18n-pl">Od pierwszego adaptera do <em>pełnej kontroli.</em></h1>
+        <h1 class="i18n-en">From the first adapter to <em>full control.</em></h1>
+        <p class="i18n-pl">WebGPU od absolutnych podstaw po architekturę renderera. Adapter, device, bufory, WGSL, tekstury, pipeline'y, compute, światło, pomiar czasu GPU i culling. Bez frameworków i bez ukrywania kosztów.</p>
+        <p class="i18n-en">WebGPU from absolute basics to renderer architecture. Adapter, device, buffers, WGSL, textures, pipelines, compute, lighting, GPU timing and culling. No frameworks and no hidden costs.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">
+            <span data-pl="Zacznij za darmo" data-en="Start for free">Zacznij za darmo</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+          <a href="#program" class="btn btn--ghost" data-pl="Zobacz program" data-en="See the program">Zobacz program</a>
+        </div>
+        <div class="hero-badges">
+          <span>WGSL</span>
+          <span>Compute</span>
+          <span>HDR</span>
+          <span>OffscreenCanvas</span>
+          <span>API reference</span>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statCourses">8</strong><span data-pl="kursów" data-en="courses">kursów</span></div>
+          <div><strong id="statLessons">32</strong><span data-pl="lekcje" data-en="lessons">lekcje</span></div>
+          <div><strong id="statPaths">2</strong><span data-pl="ścieżki" data-en="paths">ścieżki</span></div>
+          <div><strong id="statApi">40</strong><span data-pl="funkcje API" data-en="API entries">funkcje API</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art hero-art--lumen" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="lSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfdff"/>
+                <stop offset="0.6" stop-color="#f1f7fd"/>
+                <stop offset="1" stop-color="#eaf0fb"/>
+              </linearGradient>
+              <linearGradient id="lTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a5f3fc"/>
+                <stop offset="0.5" stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#0891b2"/>
+              </linearGradient>
+              <linearGradient id="lLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+              <linearGradient id="lRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ddd6fe"/>
+                <stop offset="0.5" stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#5b21b6"/>
+              </linearGradient>
+              <radialGradient id="lGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0891b2" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#0891b2" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lViolet" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#7c3aed" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="lBlur"><feGaussianBlur stdDeviation="15"/></filter>
+              <filter id="lBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#lSky)"/>
+
+            <g stroke="#c6d3e8" stroke-width="1" opacity="0.65">
+              <path d="M0 356 H720 M0 402 H720 M0 452 H720"/>
+              <path d="M100 330 H620 M70 380 H650"/>
+              <path d="M150 300 H570 M120 400 H600"/>
+              <path d="M150 330 L80 520 M260 330 L230 520 M380 330 L370 520 M500 330 L520 520 M610 330 L660 520"/>
+            </g>
+
+            <circle cx="302" cy="216" r="240" fill="url(#lGlow)"/>
+            <circle cx="512" cy="332" r="212" fill="url(#lViolet)"/>
+
+            <!-- obrócona kostka 3D -->
+            <g stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M352 128 L478 196 L352 264 L226 196 Z" fill="url(#lTop)"/>
+              <path d="M226 196 L352 264 L352 420 L226 352 Z" fill="url(#lLeft)"/>
+              <path d="M478 196 L352 264 L352 420 L478 352 Z" fill="url(#lRight)"/>
+            </g>
+            <g stroke="rgba(255,255,255,.36)" stroke-width="1.1" fill="none">
+              <path d="M352 128 V264 M352 264 V420"/>
+              <path d="M278 235 L352 264 M426 235 L352 264"/>
+              <path d="M236 240 L236 330 M270 280 L270 372 M300 296 L300 388"/>
+              <path d="M468 240 L468 330 M434 280 L434 372 M404 296 L404 388"/>
+            </g>
+
+            <path d="M226 196 L352 128 L478 196" stroke="#67e8f9" stroke-width="4" fill="none" opacity="0.7" filter="url(#lBlur4)"/>
+            <path d="M478 196 L478 352" stroke="#c4b5fd" stroke-width="4" fill="none" opacity="0.7" filter="url(#lBlur4)"/>
+
+            <ellipse cx="364" cy="470" rx="200" ry="28" fill="#0891b2" opacity="0.16" filter="url(#lBlur)"/>
+
+            <!-- chip GPU -->
+            <g transform="translate(84,398)">
+              <rect x="0" y="0" width="74" height="74" rx="12" fill="rgba(255,255,255,.92)" stroke="#c6d3e8"/>
+              <rect x="18" y="18" width="38" height="38" rx="6" fill="rgba(8,145,178,.12)" stroke="#0891b2" stroke-width="1.2"/>
+              <path d="M25 0v-9M37 0v-9M49 0v-9M25 74v9M37 74v9M49 74v9M0 25h-9M0 37h-9M0 49h-9M74 25h9M74 37h9M74 49h9" stroke="#0e7490" stroke-width="1.4" opacity=".55"/>
+              <text x="26" y="43" font-family="JetBrains Mono, monospace" font-size="9" fill="#0e7490">GPU</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" fill="#7b849e" font-size="9">
+              <text x="556" y="452">frame 0187</text>
+              <text x="556" y="468">GPU · 4.1 ms</text>
+              <text x="556" y="484">60 fps</text>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">webgpu · frame_0187</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span data-icon="move"></span>
+            <span class="is-active" data-icon="camera"></span>
+            <span data-icon="sun"></span>
+            <span data-icon="chip"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Frame Debugger</span><i>WebGPU</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#a5f3fc,#0891b2)"></span><span class="name">beginRenderPass()</span><span class="mode">0.08 ms</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#ddd6fe,#7c3aed)"></span><span class="name">drawIndexed(36)</span><span class="mode">1.24 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#bae6fd,#0284c7)"></span><span class="name">dispatchWorkgroups()</span><span class="mode">0.92 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#e9d5ff,#a855f7)"></span><span class="name">copyExternalImageToTexture</span><span class="mode">0.31 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#cffafe,#0e7490)"></span><span class="name">queue.submit()</span><span class="mode">1.10 ms</span></div>
+            <footer><span data-pl="5 zdarzeń" data-en="5 events">5 zdarzeń</span><span>4.1 ms</span></footer>
+          </div>
+        </div>
+        <div class="art-note">
+          <span class="dot"></span>
+          <span class="i18n-pl"><strong>32 lekcje</strong> · od adaptera do mini-renderera</span>
+          <span class="i18n-en"><strong>32 lessons</strong> · from adapter to a mini renderer</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>WebGPU</b> · Adapter · Device · Queue · CommandEncoder · Render Pass · WGSL · Bind Group · Buffer · Texture · Sampler · Pipeline · Compute · Timestamp Query · Render Bundle · OffscreenCanvas ·</span>
+      <span><b>WebGPU</b> · Adapter · Device · Queue · CommandEncoder · Render Pass · WGSL · Bind Group · Buffer · Texture · Sampler · Pipeline · Compute · Timestamp Query · Render Bundle · OffscreenCanvas ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Dwie ścieżki" data-en="Two paths">Dwie ścieżki</div>
+          <h2 class="i18n-pl">Jeden interfejs. Dwie <em>drogi.</em></h2>
+          <h2 class="i18n-en">One interface. Two <em>routes.</em></h2>
+        </div>
+        <p class="i18n-pl">Fundamenty prowadzą od pierwszego adaptera do świateł i tekstur. Produkcja wchodzi tam, gdzie liczą się compute, klatki, pomiar i architektura.</p>
+        <p class="i18n-en">Foundations take you from the first adapter to lighting and textures. Production starts where compute, frames, measurement and architecture matter.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Program" data-en="Program">Program</div>
+          <h2 class="i18n-pl">Osiem kursów. <em>Zero lania wody.</em></h2>
+          <h2 class="i18n-en">Eight courses. <em>No filler.</em></h2>
+        </div>
+        <p class="i18n-pl">Każda lekcja to konkretny krok pracy GPU: obiekt API, reguła i fragment kodu. Kod uruchamiasz u siebie — platforma daje teorię, kompendium i notatki.</p>
+        <p class="i18n-en">Every lesson is a concrete GPU step: an API object, a rule and a code snippet. You run the code yourself — the platform gives theory, a reference and notes.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="api" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Kompendium" data-en="Reference">Kompendium</div>
+          <h2 class="i18n-pl">Dokładne opisy <em>funkcji.</em></h2>
+          <h2 class="i18n-en">Exact function <em>descriptions.</em></h2>
+        </div>
+        <p class="i18n-pl">Sygnatura, zwracany typ, każdy parametr, pułapki i krótki przykład. Od <code>requestAdapter</code> po <code>resolveQuerySet</code> — w jednym miejscu.</p>
+        <p class="i18n-en">Signature, return type, every parameter, pitfalls and a short example. From <code>requestAdapter</code> to <code>resolveQuerySet</code> — in one place.</p>
+      </div>
+      <div class="api-teaser" id="apiTeaser"></div>
+      <div style="margin-top:26px">
+        <a href="platform.html#/reference" class="btn btn--ghost">
+          <span data-pl="Otwórz kompendium API" data-en="Open the API reference">Otwórz kompendium API</span>
+          <span data-icon="arrowRight"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow" data-pl="Metoda" data-en="Method">Metoda</div>
+          <h2 class="i18n-pl">Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
+          <h2 class="i18n-en">You learn by <em>understanding,</em> not copying.</h2>
+          <p class="i18n-pl">Krótka dawka wiedzy, fragment kodu i zadanie do wykonania we własnym edytorze. Platforma nie kompiluje kodu i nie udaje silnika — Ty masz pełną kontrolę.</p>
+          <p class="i18n-en">A short dose of theory, a code snippet and a task to do in your own editor. The platform does not compile code or pretend to be an engine — you have full control.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div>
+                <h3 data-pl="Czytasz zwięźle" data-en="Read concisely">Czytasz zwięźle</h3>
+                <p class="i18n-pl">Jedna umiejętność, jedna reguła, jeden fragment WGSL. Bez powtarzania dokumentacji i bez ozdobników.</p>
+                <p class="i18n-en">One skill, one rule, one WGSL snippet. No restating the spec and no decoration.</p>
+              </div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div>
+                <h3 data-pl="Piszesz u siebie" data-en="Write it yourself">Piszesz u siebie</h3>
+                <p class="i18n-pl">Kod przenosisz do własnego projektu. Uruchamiasz w przeglądarce, debugujesz po swojemu i widzisz efekt na własnym GPU.</p>
+                <p class="i18n-en">Move the code into your own project. Run it in the browser, debug your way and see the result on your own GPU.</p>
+              </div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div>
+                <h3 data-pl="Wracasz po kompendium" data-en="Return to the reference">Wracasz po kompendium</h3>
+                <p class="i18n-pl">Postęp, notatki i odznaki zapisują się lokalnie. Kompendium API i ściągawka są zawsze pod ręką — również po polsku i po angielsku.</p>
+                <p class="i18n-en">Progress, notes and badges are stored locally. The API reference and cheat sheet are always at hand — in Polish and English.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gpu-panel">
+          <header><span class="dot"></span><span data-pl="WebGPU · jedna klatka" data-en="WebGPU · one frame">WebGPU · jedna klatka</span></header>
+          <div class="gp-body">
+            <div class="gpu-stage"><b>01</b><strong>requestAdapter</strong><em data-pl="wybór GPU" data-en="GPU selection">wybór GPU</em></div>
+            <div class="gpu-stage"><b>02</b><strong>requestDevice</strong><em data-pl="features + limits" data-en="features + limits">features + limits</em></div>
+            <div class="gpu-stage"><b>03</b><strong>createCommandEncoder</strong><em data-pl="nagrywanie" data-en="recording">nagrywanie</em></div>
+            <div class="gpu-stage"><b>04</b><strong>beginRenderPass</strong><em data-pl="attachmenty" data-en="attachments">attachmenty</em></div>
+            <div class="gpu-stage"><b>05</b><strong>setPipeline → draw</strong><em data-pl="stan niezmienny" data-en="immutable state">stan niezmienny</em></div>
+            <div class="gpu-stage"><b>06</b><strong>queue.submit</strong><em data-pl="prezentacja" data-en="presentation">prezentacja</em></div>
+          </div>
+          <div class="pipeline-note">
+            <span data-pl="CPU nagrywa" data-en="CPU records">CPU nagrywa</span>
+            <span data-pl="GPU wykonuje" data-en="GPU executes">GPU wykonuje</span>
+            <span data-pl="Kompozytor pokazuje" data-en="Compositor presents">Kompozytor pokazuje</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pro" style="padding-top:0">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0" data-pl="Ścieżka 02" data-en="Path 02">Ścieżka 02</div>
+          <h2 class="i18n-pl">Produkcja.<br>Od <em>pomiaru</em> do skali.</h2>
+          <h2 class="i18n-en">Production.<br>From <em>measurement</em> to scale.</h2>
+          <p class="i18n-pl">Compute, światło i materiały, pomiar czasu GPU, renderowanie sterowane przez GPU, worker z OffscreenCanvas i architektura dużego renderera. Materiał dla osób, które chcą wycisnąć z WebGPU więcej niż podstawy.</p>
+          <p class="i18n-en">Compute, lighting and materials, GPU timing, GPU-driven rendering, a worker with OffscreenCanvas and the architecture of a real renderer. For people who want more from WebGPU than the basics.</p>
+          <div class="lookdev-tags">
+            <span>compute</span>
+            <span>GGX / PBR</span>
+            <span>HDR + ACES</span>
+            <span>timestamp-query</span>
+            <span>drawIndirect</span>
+            <span>OffscreenCanvas</span>
+          </div>
+          <a href="platform.html#/path/pro" class="btn btn--primary">
+            <span data-pl="Wejdź w ścieżkę produkcji" data-en="Enter the production path">Wejdź w ścieżkę produkcji</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="lvBg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbfdff"/>
+                <stop offset="0.55" stop-color="#f0f7fd"/>
+                <stop offset="1" stop-color="#efe9ff"/>
+              </linearGradient>
+              <radialGradient id="lvCool2" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0891b2" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#0891b2" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvWarm2" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#7c3aed" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvBall2" cx="0.36" cy="0.3" r="0.72">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="0.22" stop-color="#cffafe"/>
+                <stop offset="0.52" stop-color="#22d3ee"/>
+                <stop offset="0.78" stop-color="#0e7490"/>
+                <stop offset="1" stop-color="#083344"/>
+              </radialGradient>
+              <filter id="lvBlur2"><feGaussianBlur stdDeviation="18"/></filter>
+              <filter id="lvBlur6b"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#lvBg2)"/>
+            <circle cx="250" cy="230" r="230" fill="url(#lvCool2)"/>
+            <circle cx="500" cy="300" r="210" fill="url(#lvWarm2)"/>
+
+            <ellipse cx="320" cy="505" rx="240" ry="40" fill="#0891b2" opacity="0.18" filter="url(#lvBlur2)"/>
+
+            <circle cx="320" cy="300" r="168" fill="url(#lvBall2)"/>
+            <circle cx="320" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.5"/>
+            <ellipse cx="320" cy="360" rx="110" ry="34" fill="rgba(124,58,237,.16)" filter="url(#lvBlur6b)"/>
+            <circle cx="258" cy="240" r="26" fill="#fff" opacity="0.9" filter="url(#lvBlur6b)"/>
+
+            <g stroke-linecap="round">
+              <path d="M120 120 L270 210" stroke="#0891b2" stroke-width="2" opacity="0.55"/>
+              <path d="M520 120 L390 200" stroke="#7c3aed" stroke-width="2" opacity="0.5"/>
+              <path d="M320 60 L320 150" stroke="#0ea5e9" stroke-width="2" opacity="0.35"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7392">
+              <text x="98" y="108">dispatch(1024)</text>
+              <text x="500" y="108">HDR · rgba16f</text>
+              <text x="330" y="52">ADAPTER · 1</text>
+              <text x="466" y="560">exposure 1.00</text>
+              <text x="466" y="576">ACES · on</text>
+            </g>
+            <g stroke="#c6d3e8" stroke-width="1" fill="none">
+              <rect x="42" y="440" width="132" height="70" rx="8"/>
+              <text x="54" y="462" font-family="JetBrains Mono, monospace" font-size="9" fill="#7b849e">FRAME 0187</text>
+              <text x="54" y="480" font-family="JetBrains Mono, monospace" font-size="9" fill="#7b849e">1920 × 1080</text>
+              <text x="54" y="498" font-family="JetBrains Mono, monospace" font-size="9" fill="#0e7490">4.1 ms</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="i18n-pl">Zanim <em>zaczniemy.</em></h2>
+          <h2 class="i18n-en">Before we <em>start.</em></h2>
+          <p class="i18n-pl">Najczęstsze pytania osób, które chcą nauczyć się WebGPU świadomie, a nie kolekcjonować tutoriale.</p>
+          <p class="i18n-en">The questions people ask when they want to learn WebGPU deliberately instead of collecting tutorials.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary><span data-pl="Czy kurs jest dla zupełnie początkujących?" data-en="Is this course for complete beginners?">Czy kurs jest dla zupełnie początkujących?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">W grafice — tak. Zaczynamy od modelu API i pierwszego trójkąta. Zakładamy podstawy JavaScriptu: zmienne, funkcje, obiekty, <code>async/await</code> i tablice typowane. Jeśli ich nie masz, najpierw ogarnij JS — WebGPU będzie wtedy znacznie prostszy.</p>
+            <p class="i18n-en">In graphics — yes. We start from the API model and the first triangle. We assume basic JavaScript: variables, functions, objects, <code>async/await</code> and typed arrays. If those are missing, learn JS first — WebGPU will then be much easier.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Czy platforma kompiluje mój kod?" data-en="Does the platform compile my code?">Czy platforma kompiluje mój kod?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do własnego edytora, uruchamiasz w przeglądarce i debugujesz po swojemu. Platforma daje teorię, fragmenty kodu, kompendium API i notatki.</p>
+            <p class="i18n-en">No, deliberately. There is no compiler or playground. Move code from lessons into your editor, run it in the browser and debug your way. The platform gives theory, snippets, an API reference and notes.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Czego potrzebuję do nauki?" data-en="What do I need to learn?">Czego potrzebuję do nauki?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Przeglądarki ze wsparciem WebGPU — Chrome lub Edge 113+, Safari 18+ albo Firefox z włączoną flagą. Przyda się GPU ze świeżym sterownikiem. Na starcie wystarczy zintegrowana karta; compute i wydajność polubisz na dedykowanej.</p>
+            <p class="i18n-en">A browser with WebGPU support — Chrome or Edge 113+, Safari 18+, or Firefox with the flag enabled. A GPU with a recent driver helps. Integrated graphics is enough to start; you will prefer a discrete card for compute and performance.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Ile czasu zajmie cała ścieżka?" data-en="How long does the whole path take?">Ile czasu zajmie cała ścieżka?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Łącznie około 25 godzin lekcji i drugie tyle praktyki we własnym projekcie. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomego renderu z compute i pomiarem. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+            <p class="i18n-en">About 25 hours of lessons in total and as much again in your own project. At one lesson a day — a month to solid foundations, two to three months to a deliberate renderer with compute and measurement. Pace is yours; the platform remembers progress.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Czy dostanę certyfikat?" data-en="Do I get a certificate?">Czy dostanę certyfikat?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Platforma zapisuje ukończone lekcje, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania. Najlepszym certyfikatem jest projekt, który działa na Twoim GPU.</p>
+            <p class="i18n-en">The platform stores completed lessons, XP and badges. This is a demo release — PDF certificates are not part of it. The best certificate is a project that runs on your GPU.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 class="i18n-pl">Otwórz edytor.<br>I <em>zacznij.</em></h2>
+          <h2 class="i18n-en">Open your editor.<br>And <em>begin.</em></h2>
+          <p class="i18n-pl">Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+          <p class="i18n-en">No sign-up, no credit card. Progress is saved in your browser and you can return to any lesson at any time.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">
+            <span data-pl="Przejdź do platformy" data-en="Go to the platform">Przejdź do platformy</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+          <a href="#sciezki" class="btn btn--ghost" data-pl="Najpierw program" data-en="See the program first">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark logo-mark--lumen" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>LUMEN<small data-pl="akademia WebGPU" data-en="WebGPU academy">akademia WebGPU</small></span>
+          </a>
+          <p class="i18n-pl">Niezbędnik warsztatowy dla osób, które chcą zrozumieć grafikę. WebGPU, WGSL i render bez zbędnych ozdobników.</p>
+          <p class="i18n-en">A workshop companion for people who want to understand graphics. WebGPU, WGSL and rendering without decoration.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3 data-pl="Platforma" data-en="Platform">Platforma</h3>
+            <a href="platform.html#/dashboard" data-pl="Panel nauki" data-en="Dashboard">Panel nauki</a>
+            <a href="platform.html#/courses" data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</a>
+            <a href="platform.html#/reference" data-pl="Kompendium API" data-en="API reference">Kompendium API</a>
+            <a href="platform.html#/cheatsheet" data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</a>
+            <a href="platform.html#/badges" data-pl="Odznaki" data-en="Badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h3 data-pl="Ścieżki" data-en="Paths">Ścieżki</h3>
+            <a href="platform.html#/path/core" data-pl="WebGPU — fundamenty" data-en="WebGPU — foundations">WebGPU — fundamenty</a>
+            <a href="platform.html#/path/pro" data-pl="WebGPU — produkcja" data-en="WebGPU — production">WebGPU — produkcja</a>
+            <a href="platform.html#/course/fundamenty" data-pl="Fundamenty" data-en="Foundations">Fundamenty</a>
+            <a href="platform.html#/course/ninja" data-pl="Architektura i debug" data-en="Architecture and debugging">Architektura i debug</a>
+          </div>
+          <div class="footer-col">
+            <h3 data-pl="Informacje" data-en="Information">Informacje</h3>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+            <a href="README.md" data-pl="Dokumentacja" data-en="Documentation">Dokumentacja</a>
+            <a href="platform.html#/dashboard" data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 LUMEN · akademia WebGPU</div>
+        <div class="made"><span></span> <span data-pl="Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce" data-en="Demo version — progress is stored locally in your browser">Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-wgsl.js"></script>
+  <script src="assets/js/courses-03-tekstury.js"></script>
+  <script src="assets/js/courses-04-pipeline.js"></script>
+  <script src="assets/js/courses-05-compute.js"></script>
+  <script src="assets/js/courses-06-swiatlo.js"></script>
+  <script src="assets/js/courses-07-wydajnosc.js"></script>
+  <script src="assets/js/courses-08-ninja.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

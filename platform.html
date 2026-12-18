@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforma — LUMEN</title>
+  <meta name="description" content="Platforma nauki WebGPU: adapter, device, bufory, WGSL, tekstury, pipeline'y, compute, światło, wydajność i architektura renderera. Lekcje i kompendium API po polsku i angielsku — kod piszesz w swoim edytorze.">
+  <meta name="theme-color" content="#f7f8fd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f8fd'/%3E%3Cpath d='M32 10 54 24v16L32 54 10 40V24Z' fill='%230891b2' stroke='%23141a2e' stroke-width='2'/%3E%3Cpath d='M32 10v44M10 24l22 14 22-14M10 40l22-14 22 14' stroke='%237c3aed' stroke-width='2' opacity='.75' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <aside class="sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark logo-mark--lumen" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>LUMEN<small data-pl="akademia WebGPU" data-en="WebGPU academy">akademia WebGPU</small></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Nawigacja platformy">
+        <a class="side-link" href="#/dashboard" data-section="dashboard">
+          <span data-icon="home"></span> <span data-pl="Panel nauki" data-en="Dashboard">Panel nauki</span>
+        </a>
+        <a class="side-link" href="#/courses" data-section="courses">
+          <span data-icon="book"></span> <span data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</span>
+          <span class="count">8</span>
+        </a>
+        <a class="side-link" href="#/reference" data-section="reference">
+          <span data-icon="code"></span> <span data-pl="Kompendium API" data-en="API reference">Kompendium API</span>
+        </a>
+        <a class="side-link" href="#/cheatsheet" data-section="cheatsheet">
+          <span data-icon="list"></span> <span data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</span>
+        </a>
+        <a class="side-link" href="#/badges" data-section="badges">
+          <span data-icon="award"></span> <span data-pl="Odznaki" data-en="Badges">Odznaki</span>
+        </a>
+
+        <div class="side-label" data-pl="Ścieżki" data-en="Paths">Ścieżki</div>
+        <a class="side-path" href="#/path/core">
+          <span class="pip pip--warm" aria-hidden="true"></span> <span data-pl="WebGPU — fundamenty" data-en="WebGPU — foundations">WebGPU — fundamenty</span>
+        </a>
+        <a class="side-path" href="#/path/pro">
+          <span class="pip pip--pink" aria-hidden="true"></span> <span data-pl="WebGPU — produkcja" data-en="WebGPU — production">WebGPU — produkcja</span>
+        </a>
+      </nav>
+
+      <div class="side-profile" id="sideProfile"></div>
+
+      <div class="sidebar-foot">
+        <span>LUMEN v1.0</span>
+        <a href="index.html" data-pl="Strona główna" data-en="Home">Strona główna</a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="crumbs" id="crumbs"></div>
+
+        <div class="top-actions">
+          <div class="lang-switch" role="group" aria-label="Język / Language">
+            <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+            <button type="button" data-action="set-lang" data-lang="en">EN</button>
+          </div>
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K">
+            <span data-icon="search"></span>
+            <span data-pl="Szukaj…" data-en="Search…">Szukaj…</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <span class="xp-pill" id="xpPill"></span>
+        </div>
+      </header>
+
+      <main class="view" id="view"></main>
+    </div>
+
+    <div class="app-overlay" aria-hidden="true"></div>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy">
+      <div class="palette-box">
+        <div class="palette-input-wrap">
+          <span data-icon="search"></span>
+          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, funkcji…" data-pl-ph="Szukaj kursu, lekcji, funkcji…" data-en-ph="Search courses, lessons, functions…" autocomplete="off" spellcheck="false" aria-label="Szukaj">
+          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę">esc</button>
+        </div>
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;color:#59627d;font-family:system-ui,sans-serif">
+      Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji, kompendium API i zapisu postępów.
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-wgsl.js"></script>
+  <script src="assets/js/courses-03-tekstury.js"></script>
+  <script src="assets/js/courses-04-pipeline.js"></script>
+  <script src="assets/js/courses-05-compute.js"></script>
+  <script src="assets/js/courses-06-swiatlo.js"></script>
+  <script src="assets/js/courses-07-wydajnosc.js"></script>
+  <script src="assets/js/courses-08-ninja.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/platform.js"></script>
+</body>
+</html>
